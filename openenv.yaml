@@ -1,0 +1,26 @@
+name: fraud-detection-openenv
+title: Fraud Detection OpenEnv Environment
+version: "1.0"
+description: A real-world fraud detection environment for agent evaluation. Agents process transactions, analyze risk, and approve or reject orders.
+entrypoint: server.app:app
+action_space:
+  - analyze_order
+  - flag_fraud
+  - approve_order
+  - reject_order
+  - request_more_info
+observation_space:
+  order_id: int
+  amount: float
+  user_history: list[float]
+  risk_score: float
+  status: str
+  flags: list[str]
+  difficulty: str
+tasks:
+  - name: easy
+    description: classify transactions as fraud or normal
+  - name: medium
+    description: assign risk and flag fraud correctly
+  - name: hard
+    description: full workflow with analysis and decision-making
